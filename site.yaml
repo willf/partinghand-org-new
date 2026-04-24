@@ -1,0 +1,5 @@
+title: "The Partiing Hand"
+singers:
+  - !inc singers/annie-grieshop.yaml
+  - !inc singers/will-fitzgerald.yaml
+  - !inc singers/grandma-wilinson.yaml

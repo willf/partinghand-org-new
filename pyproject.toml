@@ -1,0 +1,10 @@
+[project]
+name = "partinghand-org"
+version = "0.1.0"
+description = "The Partiing Hand"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pyyaml-include>=2.2",
+    "ryland>=0.16.0",
+]
