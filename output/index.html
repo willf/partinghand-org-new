@@ -85,14 +85,14 @@
         align-items: center;
         gap: 0.75rem;
       }
-      .logo svg {
-        width: 2rem;
-        height: 2rem;
-        color: var(--gold-700);
-        transition: color 0.2s;
+      .logo-emoji {
+        font-size: 2rem;
+        line-height: 1;
+        opacity: 1;
+        transition: opacity 0.8s ease;
       }
-      .logo:hover svg {
-        color: var(--gold-800);
+      .logo-emoji.is-fading {
+        opacity: 0;
       }
       .logo h1 {
         font-size: 1.5rem;
@@ -331,6 +331,29 @@
         margin-bottom: 1rem;
       }
 
+      /* Informational Sections */
+      .info-sections {
+        padding: 0 0 4rem;
+      }
+      .info-block {
+        background-color: white;
+        border: 1px solid var(--parchment-200);
+        border-radius: 4px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      .info-block h3 {
+        margin-bottom: 0.75rem;
+      }
+      .info-block p {
+        margin: 0;
+        color: #333;
+      }
+      .info-block a {
+        color: var(--gold-800);
+        text-decoration: underline;
+      }
+
       /* Site Footer */
       .site-footer {
         background-color: var(--charcoal);
@@ -385,20 +408,23 @@
     <header class="site-header">
       <div class="container">
         <a href="#" onclick="showPage('home')" class="logo">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-            ></path>
-          </svg>
+          <span
+            id="logo-emoji"
+            class="logo-emoji"
+            role="img"
+            aria-label="Book"
+            data-interval-seconds="10"
+            >📖</span
+          >
           <h1>The Parting Hand</h1>
         </a>
         <nav class="main-nav">
           <a href="#" onclick="showPage('home')">Directory</a>
-          <a href="#">About</a>
-          <a href="#">Submit Wishes</a>
+          <a href="#about" onclick="showPage('home')">About</a>
+          <a
+            href="mailto:wishes@partinghand.org?subject=Parting%20Hand%20Wish%20Submission"
+            >Submit Wishes</a
+          >
         </nav>
       </div>
     </header>
@@ -518,6 +544,37 @@
             </a>
             
           </div>
+        </section>
+
+        <section class="info-sections container" aria-label="Site information">
+          <article id="about" class="info-block">
+            <h3>About</h3>
+            <p>
+              The Parting Hand is a community resource for Sacred Harp singers
+              to record funeral wishes, favorite tunes, and practical details so
+              classes and loved ones can honor them with confidence.
+            </p>
+          </article>
+
+          <article id="privacy" class="info-block">
+            <h3>Privacy</h3>
+            <p>
+              We publish only what a singer (or their family) intends to share.
+              To request an update or removal, email
+              <a href="mailto:privacy@partinghand.org?subject=Privacy%20Request"
+                >privacy@partinghand.org</a
+              >.
+            </p>
+          </article>
+
+          <article id="terms" class="info-block">
+            <h3>Terms</h3>
+            <p>
+              Submitted material should be accurate, lawful, and shared with
+              permission. We may edit submissions for clarity and format while
+              preserving meaning.
+            </p>
+          </article>
         </section>
       </section>
 
@@ -756,9 +813,12 @@
           <p>&copy; 2026 The Parting Hand. All rights reserved.</p>
         </div>
         <nav class="footer-links">
-          <a href="#">Privacy</a>
-          <a href="#">Terms</a>
-          <a href="#">Contact</a>
+          <a href="#privacy" onclick="showPage('home')">Privacy</a>
+          <a href="#terms" onclick="showPage('home')">Terms</a>
+          <a
+            href="mailto:hello@partinghand.org?subject=Parting%20Hand%20Contact"
+            >Contact</a
+          >
         </nav>
       </div>
     </footer>
@@ -799,6 +859,48 @@
           }
         }
       }
+
+      function createRandomHandshakeEmoji() {
+        const skinTones = [0x1f3fb, 0x1f3fc, 0x1f3fd, 0x1f3fe, 0x1f3ff];
+        const leftToneIndex = Math.floor(Math.random() * skinTones.length);
+        let rightToneIndex = Math.floor(Math.random() * (skinTones.length - 1));
+        if (rightToneIndex >= leftToneIndex) {
+          rightToneIndex += 1;
+        }
+
+        const leftTone = skinTones[leftToneIndex];
+        const rightTone = skinTones[rightToneIndex];
+
+        return String.fromCodePoint(0x1faf1, leftTone, 0x200d, 0x1faf2, rightTone);
+      }
+
+      function rotateLogoHandshakeEmoji(defaultIntervalSeconds = 10) {
+        const logoEmoji = document.getElementById("logo-emoji");
+        if (!logoEmoji) return;
+
+        const configuredInterval = Number.parseFloat(
+          logoEmoji.dataset.intervalSeconds || "",
+        );
+        const intervalSeconds =
+          Number.isFinite(configuredInterval) && configuredInterval > 0
+            ? configuredInterval
+            : defaultIntervalSeconds;
+
+        const swapEmoji = () => {
+          const fadeDurationMs = 800;
+          logoEmoji.classList.add("is-fading");
+          window.setTimeout(() => {
+            logoEmoji.textContent = createRandomHandshakeEmoji();
+            logoEmoji.setAttribute("aria-label", "Shaking hands");
+            logoEmoji.classList.remove("is-fading");
+          }, fadeDurationMs);
+        };
+
+        swapEmoji();
+        window.setInterval(swapEmoji, intervalSeconds * 1000);
+      }
+
+      rotateLogoHandshakeEmoji();
     </script>
   </body>
 </html>
