@@ -85,14 +85,14 @@
         align-items: center;
         gap: 0.75rem;
       }
-      .logo svg {
-        width: 2rem;
-        height: 2rem;
-        color: var(--gold-700);
-        transition: color 0.2s;
+      .logo-emoji {
+        font-size: 2rem;
+        line-height: 1;
+        opacity: 1;
+        transition: opacity 0.8s ease;
       }
-      .logo:hover svg {
-        color: var(--gold-800);
+      .logo-emoji.is-fading {
+        opacity: 0;
       }
       .logo h1 {
         font-size: 1.5rem;
@@ -385,14 +385,14 @@
     <header class="site-header">
       <div class="container">
         <a href="#" onclick="showPage('home')" class="logo">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-            ></path>
-          </svg>
+          <span
+            id="logo-emoji"
+            class="logo-emoji"
+            role="img"
+            aria-label="Book"
+            data-interval-seconds="10"
+            >📖</span
+          >
           <h1>The Parting Hand</h1>
         </a>
         <nav class="main-nav">
@@ -621,6 +621,48 @@
           }
         }
       }
+
+      function createRandomHandshakeEmoji() {
+        const skinTones = [0x1f3fb, 0x1f3fc, 0x1f3fd, 0x1f3fe, 0x1f3ff];
+        const leftToneIndex = Math.floor(Math.random() * skinTones.length);
+        let rightToneIndex = Math.floor(Math.random() * (skinTones.length - 1));
+        if (rightToneIndex >= leftToneIndex) {
+          rightToneIndex += 1;
+        }
+
+        const leftTone = skinTones[leftToneIndex];
+        const rightTone = skinTones[rightToneIndex];
+
+        return String.fromCodePoint(0x1faf1, leftTone, 0x200d, 0x1faf2, rightTone);
+      }
+
+      function rotateLogoHandshakeEmoji(defaultIntervalSeconds = 10) {
+        const logoEmoji = document.getElementById("logo-emoji");
+        if (!logoEmoji) return;
+
+        const configuredInterval = Number.parseFloat(
+          logoEmoji.dataset.intervalSeconds || "",
+        );
+        const intervalSeconds =
+          Number.isFinite(configuredInterval) && configuredInterval > 0
+            ? configuredInterval
+            : defaultIntervalSeconds;
+
+        const swapEmoji = () => {
+          const fadeDurationMs = 800;
+          logoEmoji.classList.add("is-fading");
+          window.setTimeout(() => {
+            logoEmoji.textContent = createRandomHandshakeEmoji();
+            logoEmoji.setAttribute("aria-label", "Shaking hands");
+            logoEmoji.classList.remove("is-fading");
+          }, fadeDurationMs);
+        };
+
+        swapEmoji();
+        window.setInterval(swapEmoji, intervalSeconds * 1000);
+      }
+
+      rotateLogoHandshakeEmoji();
     </script>
   </body>
 </html>

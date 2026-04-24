@@ -85,14 +85,14 @@
         align-items: center;
         gap: 0.75rem;
       }
-      .logo svg {
-        width: 2rem;
-        height: 2rem;
-        color: var(--gold-700);
-        transition: color 0.2s;
+      .logo-emoji {
+        font-size: 2rem;
+        line-height: 1;
+        opacity: 1;
+        transition: opacity 0.8s ease;
       }
-      .logo:hover svg {
-        color: var(--gold-800);
+      .logo-emoji.is-fading {
+        opacity: 0;
       }
       .logo h1 {
         font-size: 1.5rem;
@@ -114,7 +114,7 @@
       .hero {
         background-image:
           linear-gradient(rgba(254, 240, 138, 0.85), rgba(253, 224, 71, 0.85)),
-          url("https://images.unsplash.com/photo-1548624103-12dc9ce63725?auto=format&fit=crop&q=80&w=2000");
+          url("back.jpeg");
         background-size: cover;
         background-position: center;
         padding: 6rem 1rem;
@@ -385,14 +385,14 @@
     <header class="site-header">
       <div class="container">
         <a href="#" onclick="showPage('home')" class="logo">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
-            ></path>
-          </svg>
+          <span
+            id="logo-emoji"
+            class="logo-emoji"
+            role="img"
+            aria-label="Book"
+            data-interval-seconds="10"
+            >📖</span
+          >
           <h1>The Parting Hand</h1>
         </a>
         <nav class="main-nav">
@@ -451,7 +451,6 @@
           </header>
 
           <div class="singer-grid" id="singerList">
-            
             <a
               href="#"
               onclick="
@@ -460,20 +459,14 @@
               "
               class="singer-card"
             >
-              <h4>
-                Will Fitzgerald
-              </h4>
+              <h4>Will Fitzgerald</h4>
               <p class="preview">
-                Requested songs: 312b
-                RESTORATION, 178t
-                AFRICA, 77t
-                CHILD OF GRACE, 457
-                WAYFARING STRANGER, 236
-                EASTER ANTHEM.
+                Requested songs: 312b RESTORATION, 178t AFRICA, 77t CHILD OF
+                GRACE, 457 WAYFARING STRANGER, 236 EASTER ANTHEM.
               </p>
               <p class="preview"></p>
             </a>
-            
+
             <a
               href="#"
               onclick="
@@ -482,19 +475,16 @@
               "
               class="singer-card"
             >
-              <h4>
-                Annie Grieshop
-              </h4>
+              <h4>Annie Grieshop</h4>
               <p class="preview">
-                Requested songs: 344
-                RAINBOW, 168
-                COWPER, 192
-                SCHENECTADY, 112
+                Requested songs: 344 RAINBOW, 168 COWPER, 192 SCHENECTADY, 112
                 THE LAST WORDS OF COPERNICUS.
               </p>
-              <p class="preview">Have a barndance and be sure to play "Cheese"</p>
+              <p class="preview">
+                Have a barndance and be sure to play "Cheese"
+              </p>
             </a>
-            
+
             <a
               href="#"
               onclick="
@@ -504,19 +494,19 @@
               class="singer-card"
             >
               <h4>
-                Mary Ellen Wilkinson<span
-                  class="deceased-marker"
+                Mary Ellen Wilkinson<span class="deceased-marker"
                   >Deceased</span
-                > November 16, 1931 – February 27, 2024 
+                >
+                November 16, 1931 – February 27, 2024
               </h4>
               <p class="preview">
-                Requested songs: 59
-                HOLY MANNA, 159
-                WONDEROUS LOVE.
+                Requested songs: 59 HOLY MANNA, 159 WONDEROUS LOVE.
               </p>
-              <p class="preview">Syd Caldwell and all the Shiloh Singers know my wishes. So do my children.</p>
+              <p class="preview">
+                Syd Caldwell and all the Shiloh Singers know my wishes. So do my
+                children.
+              </p>
             </a>
-            
           </div>
         </section>
       </section>
@@ -544,106 +534,87 @@
             </svg>
             Return to Directory
           </a>
-          
+
           <article id="will-fitzgerald" class="singer-profile">
             <header class="profile-header">
-              <h2>
-                Will Fitzgerald 
-              </h2>
+              <h2>Will Fitzgerald</h2>
             </header>
 
             <div class="profile-content">
               <h3>Requested Songs</h3>
               <ul class="song-list">
-                
                 <li class="song-item">
                   <span class="song-number">312b</span>
                   <div class="song-details">
                     <strong>RESTORATION</strong>
-                    
                   </div>
                 </li>
-                
+
                 <li class="song-item">
                   <span class="song-number">178t</span>
                   <div class="song-details">
                     <strong>AFRICA</strong>
-                    
                   </div>
                 </li>
-                
+
                 <li class="song-item">
                   <span class="song-number">77t</span>
                   <div class="song-details">
                     <strong>CHILD OF GRACE</strong>
-                    
                   </div>
                 </li>
-                
+
                 <li class="song-item">
                   <span class="song-number">457</span>
                   <div class="song-details">
                     <strong>WAYFARING STRANGER</strong>
-                    
                   </div>
                 </li>
-                
+
                 <li class="song-item">
                   <span class="song-number">236</span>
                   <div class="song-details">
                     <strong>EASTER ANTHEM</strong>
-                    
                   </div>
                 </li>
-                
               </ul>
-              
+
               <h3>Requested Readings</h3>
               <ul>
-                
                 <li>John 11</li>
-                
               </ul>
-               
+
               <h3>Contacts</h3>
               <ul>
-                
                 <li>Bess Fitzgerald</li>
-                
+
                 <li>Samuel Sommers</li>
-                
               </ul>
-                
             </div>
           </article>
-          
+
           <article id="annie-grieshop" class="singer-profile">
             <header class="profile-header">
-              <h2>
-                Annie Grieshop 
-              </h2>
+              <h2>Annie Grieshop</h2>
             </header>
 
             <div class="profile-content">
               <h3>Requested Songs</h3>
               <ul class="song-list">
-                
                 <li class="song-item">
                   <span class="song-number">344</span>
                   <div class="song-details">
                     <strong>RAINBOW</strong>
-                    
                   </div>
                 </li>
-                
+
                 <li class="song-item">
                   <span class="song-number">168</span>
                   <div class="song-details">
                     <strong>COWPER</strong>
-                    
                   </div>
                 </li>
-                
+
                 <li class="song-item">
                   <span class="song-number">192</span>
                   <div class="song-details">
@@ -651,57 +622,47 @@
                     <span>Not too fast!</span>
                   </div>
                 </li>
-                
+
                 <li class="song-item">
                   <span class="song-number">112</span>
                   <div class="song-details">
                     <strong>THE LAST WORDS OF COPERNICUS</strong>
-                    
                   </div>
                 </li>
-                
               </ul>
-              
+
               <h3>Requested Readings</h3>
               <ul>
-                
                 <li>Matthew 5:3-10</li>
-                
+
                 <li>Psalms 146 and 150</li>
-                
               </ul>
-               
+
               <h3>Contacts</h3>
               <ul>
-                
                 <li>Daughter Caite</li>
-                
+
                 <li>Sister Meg</li>
-                
               </ul>
-               
+
               <h3>Personal Notes & Traditions</h3>
               <p>Have a barndance and be sure to play "Cheese"</p>
-               
             </div>
           </article>
-          
+
           <article id="grandma-wilkinson" class="singer-profile">
             <header class="profile-header">
               <h2>
-                Mary Ellen Wilkinson<span
-                  class="deceased-marker"
+                Mary Ellen Wilkinson<span class="deceased-marker"
                   >Deceased</span
-                > 
+                >
                 <p>November 16, 1931 – February 27, 2024</p>
-                
               </h2>
             </header>
 
             <div class="profile-content">
               <h3>Requested Songs</h3>
               <ul class="song-list">
-                
                 <li class="song-item">
                   <span class="song-number">59</span>
                   <div class="song-details">
@@ -709,7 +670,7 @@
                     <span>Sing verses 1, 2, and especially 5</span>
                   </div>
                 </li>
-                
+
                 <li class="song-item">
                   <span class="song-number">159</span>
                   <div class="song-details">
@@ -717,18 +678,23 @@
                     <span>Sing all verses</span>
                   </div>
                 </li>
-                
               </ul>
-                
+
               <h3>Personal Notes & Traditions</h3>
-              <p>Syd Caldwell and all the Shiloh Singers know my wishes. So do my children.</p>
-               
+              <p>
+                Syd Caldwell and all the Shiloh Singers know my wishes. So do my
+                children.
+              </p>
+
               <h3>Obituary</h3>
-              <p><a href="https://www.wassonfuneralhome.com/obituaries/Mary-Wilkinson-13/#!/TributeWall">Obituary</a></p>
-              
+              <p>
+                <a
+                  href="https://www.wassonfuneralhome.com/obituaries/Mary-Wilkinson-13/#!/TributeWall"
+                  >Obituary</a
+                >
+              </p>
             </div>
           </article>
-          
 
           <a
             href="#"
@@ -770,13 +736,13 @@
       function showPage(pageId, singerId = null) {
         document.getElementById("home-page").classList.add("hidden");
         document.getElementById("singer-page").classList.add("hidden");
-        
-          document.getElementById("annie-grieshop").classList.add("hidden");
-        
-          document.getElementById("will-fitzgerald").classList.add("hidden");
-        
-          document.getElementById("grandma-wilkinson").classList.add("hidden");
-        
+
+        document.getElementById("annie-grieshop").classList.add("hidden");
+
+        document.getElementById("will-fitzgerald").classList.add("hidden");
+
+        document.getElementById("grandma-wilkinson").classList.add("hidden");
+
         if (pageId === "home") {
           document.getElementById("home-page").classList.remove("hidden");
         } else if (pageId === "singer") {
@@ -802,6 +768,54 @@
           }
         }
       }
+
+      function createRandomHandshakeEmoji() {
+        const skinTones = [0x1f3fb, 0x1f3fc, 0x1f3fd, 0x1f3fe, 0x1f3ff];
+        const leftToneIndex = Math.floor(Math.random() * skinTones.length);
+        let rightToneIndex = Math.floor(Math.random() * (skinTones.length - 1));
+        if (rightToneIndex >= leftToneIndex) {
+          rightToneIndex += 1;
+        }
+
+        const leftTone = skinTones[leftToneIndex];
+        const rightTone = skinTones[rightToneIndex];
+
+        return String.fromCodePoint(
+          0x1faf1,
+          leftTone,
+          0x200d,
+          0x1faf2,
+          rightTone,
+        );
+      }
+
+      function rotateLogoHandshakeEmoji(defaultIntervalSeconds = 10) {
+        const logoEmoji = document.getElementById("logo-emoji");
+        if (!logoEmoji) return;
+
+        const configuredInterval = Number.parseFloat(
+          logoEmoji.dataset.intervalSeconds || "",
+        );
+        const intervalSeconds =
+          Number.isFinite(configuredInterval) && configuredInterval > 0
+            ? configuredInterval
+            : defaultIntervalSeconds;
+
+        const swapEmoji = () => {
+          const fadeDurationMs = 800;
+          logoEmoji.classList.add("is-fading");
+          window.setTimeout(() => {
+            logoEmoji.textContent = createRandomHandshakeEmoji();
+            logoEmoji.setAttribute("aria-label", "Shaking hands");
+            logoEmoji.classList.remove("is-fading");
+          }, fadeDurationMs);
+        };
+
+        swapEmoji();
+        window.setInterval(swapEmoji, intervalSeconds * 1000);
+      }
+
+      rotateLogoHandshakeEmoji();
     </script>
   </body>
 </html>
